@@ -11,10 +11,25 @@ import {
   ArrowRight, 
   Heart,
   Smile,
-  Music 
+  Music,
+  Wand2
 } from 'lucide-react';
+import InspoStudio from './InspoStudio.jsx';
 
 export default function App() {
+  const [route, setRoute] = useState(window.location.hash);
+
+  useEffect(() => {
+    const onHashChange = () => setRoute(window.location.hash);
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  if (route.startsWith('#/studio')) return <InspoStudio />;
+  return <LandingPage />;
+}
+
+function LandingPage() {
   // Dual-target countdown timer targeting June 20, 2026 (Early Bird) & June 27, 2026 (Event)
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
   const [isEarlyBird, setIsEarlyBird] = useState(true);
@@ -128,10 +143,14 @@ export default function App() {
             <a href="#workshop" className="hover:text-purple-300 transition">Details</a>
             <a href="#pricing" className="hover:text-purple-300 transition">Pricing</a>
             <a href="#faqs" className="hover:text-purple-300 transition">FAQs</a>
+            <a href="#/studio" className="hover:text-amber-300 transition flex items-center gap-1.5 text-amber-400/90 font-semibold">
+              <Wand2 className="w-3.5 h-3.5" />
+              Inspo Studio
+            </a>
           </nav>
 
           <a 
-            href="[https://forms.gle/64SjR8x2icU3ijEM6](https://forms.gle/64SjR8x2icU3ijEM6)" 
+            href="https://forms.gle/64SjR8x2icU3ijEM6" 
             target="_blank" 
             rel="noopener noreferrer"
             className="px-5 py-2 bg-gradient-to-r from-purple-600 to-rose-600 hover:from-purple-500 hover:to-rose-500 text-white text-xs md:text-sm font-bold rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg shadow-purple-500/20 flex items-center gap-2"
@@ -221,7 +240,7 @@ export default function App() {
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a 
-              href="[https://forms.gle/64SjR8x2icU3ijEM6](https://forms.gle/64SjR8x2icU3ijEM6)" 
+              href="https://forms.gle/64SjR8x2icU3ijEM6" 
               target="_blank" 
               rel="noopener noreferrer"
               className="px-8 py-4 bg-gradient-to-r from-purple-600 via-rose-600 to-amber-500 hover:opacity-95 text-white font-extrabold rounded-full transition-all duration-300 transform hover:scale-105 shadow-xl shadow-purple-500/20 flex items-center justify-center gap-3 text-lg"
@@ -510,7 +529,7 @@ export default function App() {
             </div>
             
             <a 
-              href="[https://forms.gle/64SjR8x2icU3ijEM6](https://forms.gle/64SjR8x2icU3ijEM6)"
+              href="https://forms.gle/64SjR8x2icU3ijEM6"
               target="_blank"
               rel="noopener noreferrer"
               className="mt-8 w-full py-3 bg-slate-800 hover:bg-slate-750 text-white text-center font-bold text-sm rounded-xl border border-white/10 transition block"
@@ -538,7 +557,7 @@ export default function App() {
             </div>
 
             <a 
-              href="[https://forms.gle/64SjR8x2icU3ijEM6](https://forms.gle/64SjR8x2icU3ijEM6)"
+              href="https://forms.gle/64SjR8x2icU3ijEM6"
               target="_blank"
               rel="noopener noreferrer"
               className="mt-8 w-full py-3 bg-gradient-to-r from-purple-600 via-rose-600 to-amber-500 hover:opacity-90 text-white text-center font-bold text-sm rounded-xl transition block shadow-lg shadow-purple-500/10"
@@ -603,7 +622,7 @@ export default function App() {
 
           <div>
             <a 
-              href="[https://forms.gle/64SjR8x2icU3ijEM6](https://forms.gle/64SjR8x2icU3ijEM6)" 
+              href="https://forms.gle/64SjR8x2icU3ijEM6" 
               target="_blank" 
               rel="noopener noreferrer"
               className="px-10 py-5 bg-gradient-to-r from-purple-600 via-rose-600 to-amber-500 hover:opacity-95 text-white text-lg font-black rounded-full shadow-2xl shadow-purple-500/20 inline-flex items-center gap-3 hover:scale-105 transition transform"
